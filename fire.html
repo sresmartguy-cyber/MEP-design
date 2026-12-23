@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEP Fire &amp; Life Safety Platform — India (NBC 2016 Part 4)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="header-content">
+      <div>
+        <h1>MEP Fire &amp; Life Safety Platform <span class="badge">India • NBC 2016 Part 4</span></h1>
+        <p class="subtitle">NBC Table 7 Matrix → Static Water Tanks, Pumps &amp; Pipes → Fire Riser (SVG/DXF) → DBR &amp; Compliance Checklist</p>
+      </div>
+      <div class="header-actions">
+        <div class="project-io-bar">
+          <select id="firePresetSelect" title="Load a building preset">
+            <option value="">Load Preset...</option>
+            <option value="g5">G+5 Residential (18 m)</option>
+            <option value="g14">G+14 High-Rise (46.5 m)</option>
+            <option value="lowrise">G+3 Low-Rise (12 m)</option>
+          </select>
+          <button type="button" class="btn-header" id="saveFireBtn">Save JSON</button>
+          <label class="btn-header file-label">
+            Load JSON
+            <input type="file" id="loadFireInput" accept=".json" hidden />
+          </label>
+        </div>
+        <nav class="milestone-tabs" role="tablist">
+          <a href="index.html" class="btn-header" style="text-decoration:none;border-radius:20px;padding:7px 14px;">⚡ Electrical →</a>
+          <a href="individual.html" class="btn-header" style="text-decoration:none;border-radius:20px;padding:7px 14px;">📋 Individual Modules →</a>
+          <button type="button" class="tab-btn active" data-tab="tab-nbc">1. NBC Matrix &amp; Tanks</button>
+          <button type="button" class="tab-btn" data-tab="tab-pumps">2. Pumps, Pipes &amp; Safety</button>
+          <button type="button" class="tab-btn" data-tab="tab-riser">3. Riser &amp; DXF</button>
+          <button type="button" class="tab-btn" data-tab="tab-fire-dbr">4. DBR &amp; Checklist</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: INPUTS & NBC MATRIX -->
+    <section id="tab-nbc" class="tab-panel active">
+      <div class="container">
+        <div class="inputs-column">
+          <div class="card">
+            <h2>1. Building Geometry &amp; Occupancy (NBC 2016 Part 4)</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fProjectName">Project Name</label>
+                <input type="text" id="fProjectName" value="G+5 Residential Apartment Building" />
+              </div>
+              <div class="form-group">
+                <label for="fLocation">City / Fire Authority</label>
+                <input type="text" id="fLocation" value="Bengaluru (Karnataka Fire & Emergency Services)" />
+              </div>
+              <div class="form-group">
+                <label for="fOccupancy">NBC Occupancy Group</label>
+                <select id="fOccupancy">
+                  <option value="A4" selected>Group A-4: Residential Apartments</option>
+                  <option value="E">Group E: Business / Commercial Office</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fFloors">Total Floors (incl. Ground)</label>
+                <input type="number" id="fFloors" value="6" min="1" max="60" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="fFloorHeight">Typical Floor Height (m)</label>
+                <input type="number" id="fFloorHeight" value="3.0" min="2.5" max="5.0" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="fBuildingHeightDisplay">Total Building Height (Auto)</label>
+                <input type="text" id="fBuildingHeightDisplay" value="18.0 m" readonly />
+              </div>
+              <div class="form-group">
+                <label for="fFloorArea">Typical Floor Plate Area (sq.m)</label>
+                <input type="number" id="fFloorArea" value="850" min="100" max="10000" step="50" />
+              </div>
+              <div class="form-group">
+                <label for="fBasementLevels">Basement Levels (Nos.)</label>
+                <input type="number" id="fBasementLevels" value="1" min="0" max="5" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="fBasementArea">Basement Area / Level (sq.m)</label>
+                <input type="number" id="fBasementArea" value="950" min="0" max="20000" step="50" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>2. Egress, Staircase &amp; Hydraulic Parameters</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fStaircases">Number of Staircases</label>
+                <input type="number" id="fStaircases" value="2" min="1" max="10" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="fStairWidth">Staircase Width (m)</label>
+                <input type="number" id="fStairWidth" value="1.5" min="0.9" max="3.0" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="fTravelDist">Max Travel Distance to Exit (m)</label>
+                <input type="number" id="fTravelDist" value="22.0" min="5" max="60" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="fPipeRunLength">Equivalent Pipe Run Length (m)</label>
+                <input type="number" id="fPipeRunLength" value="90" min="20" max="500" step="10" />
+              </div>
+              <div class="form-group">
+                <label for="fPumpEff">Pump Efficiency (%)</label>
+                <input type="number" id="fPumpEff" value="65" min="45" max="85" step="1" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live NBC Table 7 Matrix & Water Storage -->
+        <aside class="results-column">
+          <div class="card sticky-card">
+            <h2>NBC 2016 Part 4 Requirement Summary</h2>
+            <div id="fHeightBandAlert" class="alert-box"></div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box highlight">
+                <span class="kpi-label">Underground Static Tank</span>
+                <span class="kpi-value" id="kpiUgTank">0 L</span>
+              </div>
+              <div class="kpi-box highlight">
+                <span class="kpi-label">Terrace Fire Tank</span>
+                <span class="kpi-value" id="kpiTerraceTank">0 L</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Main Pump Flow</span>
+                <span class="kpi-value" id="kpiPumpLpm">0 LPM</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Total Fire Pump Load</span>
+                <span class="kpi-value" id="kpiPumpKw">0.0 kW</span>
+              </div>
+            </div>
+
+            <h3 class="section-subhead">NBC 2016 Table 7 Applicability Matrix</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Fire &amp; Life Safety System</th><th>IS Standard</th><th>Status</th></tr>
+                </thead>
+                <tbody id="nbcMatrixBody"></tbody>
+              </table>
+            </div>
+
+            <div class="next-step-bar">
+              <button type="button" class="btn-primary full-width" data-goto="tab-pumps">
+                Proceed to Step 2: Pumps, Pipes &amp; Safety →
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: PUMPS, PIPES & LIFE SAFETY -->
+    <section id="tab-pumps" class="tab-panel">
+      <div class="single-col-container">
+        <div class="sizing-grid">
+          <div class="card">
+            <h2>Fire Pump Room Sizing (Hydrant, Sprinkler, Diesel, Jockey)</h2>
+            <div id="pumpScheduleOutput"></div>
+          </div>
+
+          <div class="card">
+            <h2>Hydraulic Head &amp; Pipe Sizing (Hazen-Williams)</h2>
+            <div id="pipeSizingOutput"></div>
+          </div>
+
+          <div class="card">
+            <h2>Fire Detection (FDAS) &amp; Extinguisher Schedule</h2>
+            <div id="detectionExtinguisherOutput"></div>
+          </div>
+
+          <div class="card">
+            <h2>Egress, Staircase &amp; Life Safety Verification</h2>
+            <div id="egressOutput"></div>
+          </div>
+        </div>
+
+        <div class="card action-footer">
+          <button type="button" class="btn-secondary" data-goto="tab-nbc">← Back to NBC Matrix</button>
+          <button type="button" class="btn-primary" data-goto="tab-riser">Proceed to Step 3: Fire Riser Diagram →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FIRE RISER DIAGRAM -->
+    <section id="tab-riser" class="tab-panel">
+      <div class="single-col-container">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2>Automated Fire Fighting Riser Diagram</h2>
+              <p class="helper-text">Shows Underground Tank, Fire Pump Room, Wet Riser, Sprinkler Riser, Floor Landing Valves &amp; Terrace Tank.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="downloadFireSvgBtn">Download SVG</button>
+              <button type="button" class="btn-secondary" id="downloadFireDxfBtn">Download AutoCAD (.dxf)</button>
+              <button type="button" class="btn-primary" data-goto="tab-fire-dbr">Proceed to Step 4: DBR &amp; Checklist →</button>
+            </div>
+          </div>
+          <div id="fireRiserWrapper" class="sld-wrapper"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FIRE DBR & COMPLIANCE CHECKLIST -->
+    <section id="tab-fire-dbr" class="tab-panel">
+      <div class="single-col-container">
+        <div class="card no-print">
+          <div class="card-header-row">
+            <div>
+              <h2>Fire &amp; Life Safety Design Basis Report (DBR) &amp; NBC Checklist</h2>
+              <p class="helper-text">Includes statutory NBC 2016 Part 4 Compliance Statement &amp; Fire NOC readiness checklist.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="downloadFireWordBtn">Download Word (.doc)</button>
+              <button type="button" class="btn-primary" onclick="window.print()">Print / Save as PDF</button>
+            </div>
+          </div>
+        </div>
+        <div id="fireDbrDocument" class="dbr-document"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/docx.min.js"></script>
+  <script src="fire.js"></script>
+</body>
+</html>
