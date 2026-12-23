@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEP Electrical Design Platform — India (Residential)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="header-content">
+      <div>
+        <h1>MEP Electrical Design Platform <span class="badge">India • IS / NBC 2016</span></h1>
+        <p class="subtitle">Residential Building: Load Calc → DB / SMDB / MDB / Tx / DG / APFC / Rising Mains → SLD (DXF) → DBR (Word/PDF)</p>
+      </div>
+      <div class="header-actions">
+        <div class="project-io-bar">
+          <select id="presetSelect" title="Load a building preset">
+            <option value="">Load Preset...</option>
+            <option value="g5">G+5 Standard Apartment</option>
+            <option value="g14">G+14 High-Rise Tower</option>
+            <option value="lowrise">G+3 Low-Rise / Villa</option>
+          </select>
+          <button type="button" class="btn-header" id="saveProjectBtn">Save JSON</button>
+          <label class="btn-header file-label">
+            Load JSON
+            <input type="file" id="loadProjectInput" accept=".json" hidden />
+          </label>
+        </div>
+        <nav class="milestone-tabs" role="tablist">
+          <a href="index.html" class="btn-header" style="text-decoration:none;border-radius:20px;padding:7px 14px;">← Dashboard</a>
+          <a href="individual.html" class="btn-header" style="text-decoration:none;border-radius:20px;padding:7px 14px;">📋 Individual Modules →</a>
+          <button type="button" class="tab-btn active" data-tab="tab-load">1. Load Calc</button>
+          <button type="button" class="tab-btn" data-tab="tab-sizing">2. System Sizing</button>
+          <button type="button" class="tab-btn" data-tab="tab-sld">3. SLD &amp; DXF</button>
+          <button type="button" class="tab-btn" data-tab="tab-dbr">4. DBR</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: LOAD CALCULATION -->
+    <section id="tab-load" class="tab-panel active">
+      <div class="container">
+        <div class="inputs-column">
+          <!-- 1. Project & Building Parameters -->
+          <div class="card">
+            <h2>1. Project &amp; Building Parameters</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="projectName">Project Name</label>
+                <input type="text" id="projectName" value="Residential Apartment Building" />
+              </div>
+              <div class="form-group">
+                <label for="systemVoltage">System Voltage</label>
+                <select id="systemVoltage">
+                  <option value="11000" selected>11 kV HT / 415 V 3-Ph / 230 V 1-Ph (50 Hz)</option>
+                  <option value="22000">22 kV HT / 415 V 3-Ph / 230 V 1-Ph (50 Hz)</option>
+                  <option value="33000">33 kV HT / 415 V 3-Ph / 230 V 1-Ph (50 Hz)</option>
+                  <option value="415">415 V LT 3-Ph / 230 V 1-Ph (50 Hz)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="location">City / DISCOM</label>
+                <input type="text" id="location" value="Bengaluru, Karnataka (BESCOM)" />
+              </div>
+              <div class="form-group">
+                <label for="numFloors">Total Floors (incl. Ground)</label>
+                <input type="number" id="numFloors" value="6" min="1" max="60" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="floorHeightM">Typical Floor Height (m)</label>
+                <input type="number" id="floorHeightM" value="3.0" min="2.5" max="5.0" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label for="buildingHeightDisplay">Building Height &amp; NBC Status (Auto)</label>
+                <input type="text" id="buildingHeightDisplay" value="18.0 m (High-Rise >15m)" readonly />
+              </div>
+              <div class="form-group">
+                <label for="powerFactor">Assumed Load Power Factor (cos φ)</label>
+                <input type="number" id="powerFactor" value="0.80" min="0.7" max="1.0" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label for="targetPf">Target PF with APFC (cos φ₂)</label>
+                <input type="number" id="targetPf" value="0.98" min="0.90" max="1.0" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label for="totalFlatsDisplay">Total Flats in Building (Auto)</label>
+                <input type="text" id="totalFlatsDisplay" value="36 Flats" readonly />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Flat Load Parameters -->
+          <div class="inputs-column">
+            <div class="card">
+              <h2>2. Flat Load Parameters</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="totalFlats">Total Flats</label>
+                  <input type="number" id="totalFlats" value="36" min="1" max="500" step="1" />
+                </div>
+                <div class="form-group">
+                  <label for="floorLoadKw">Connected Load per Flat (kW)</label>
+                  <input type="number" id="floorLoadKw" value="5.0" min="0.5" max="50.0" step="0.1" />
+                </div>
+                <div class="form-group">
+                  <label for="evPointsCount">EV Charging Points per Floor</label>
+                  <input type="number" id="evPointsCount" value="0" min="0" max="20" step="1" />
+                </div>
+                <div class="form-group">
+                  <label for="evChargerKw">EV Charger Power (kW)</label>
+                  <input type="number" id="evChargerKw" value="7.4" min="1.0" max="50.0" step="0.1" />
+                </div>
+                <div class="form-group">
+                  <label for="evDiversity">EV Charger Diversity Factor</label>
+                  <input type="number" id="evDiversity" value="0.5" min="0.1" max="1.0" step="0.01" />
+                </div>
+                <div class="form-group">
+                  <label for="solarKw">Solar PV Capacity (kW)</label>
+                  <input type="number" id="solarKw" value="0" min="0" max="100" step="1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. DG & APFC Parameters -->
+          <div class="inputs-column">
+            <div class="card">
+              <h2>3. DG &amp; APFC Parameters</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="dgFlatBackupKw">DG Backup per Flat (kW)</label>
+                  <input type="number" id="dgFlatBackupKw" value="0" min="0" max="100" step="0.1" />
+                </div>
+                <div class="form-group">
+                  <label for="dgFlatDiversity">DG Diversity Factor</label>
+                  <input type="number" id="dgFlatDiversity" value="0.7" min="0.1" max="1.0" step="0.01" />
+                </div>
+                <div class="form-group">
+                  <label for="riserMode">Riser Mode</label>
+                  <select id="riserMode">
+                    <option value="cables">Cables</option>
+                    <option value="busduct">Busduct</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="txImpedancePct">Transformer Impedance (%)</label>
+                  <input type="number" id="txImpedancePct" value="5.0" min="2.5" max="10.0" step="0.1" />
+                </div>
+                <div class="form-group">
+                  <label for="cableConductor">Conductor Material</label>
+                  <select id="cableConductor">
+                    <option value="cu" selected>Copper (Cu)</option>
+                    <option value="al">Aluminium (Al)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="deratingFactor">Derating Factor</label>
+                  <input type="number" id="deratingFactor" value="0.8" min="0.4" max="1.0" step="0.01" />
+                </div>
+                <div class="form-group">
+                  <label for="txToMdbLen">Tx to MDB Length (m)</label>
+                  <input type="number" id="txToMdbLen" value="100" min="5" max="500" step="1" />
+                </div>
+                <div class="form-group">
+                  <label for="mdbToSmdbLen">MDB to SMDB Length (m)</label>
+                  <input type="number" id="mdbToSmdbLen" value="50" min="5" max="500" step="1" />
+                </div>
+                <div class="form-group">
+                  <label for="earthingType">Earthing Type</label>
+                  <select id="earthingType">
+                    <option value="system">System Earthing</option>
+                    <option value="local">Local Earthing</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="meteringType">Metering Type</label>
+                  <select id="meteringType">
+                    <option value="single">Single Metering</option>
+                    <option value="dual">Dual Metering</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flat grid and utilities -->
+        <div class="card" style="margin-top: 20px; grid-column: 1 / -1;">
+          <h2>Flat Load Distribution</h2>
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Flat Types</label>
+              <button id="addFlatTypeBtn" class="btn-add">Add Flat Type</button>
+              <div id="flatsCountGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px; grid-column: 1 / -1;">
+          <h2>Utility Loads</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Utilities</label>
+              <button id="addUtilityBtn" class="btn-add">Add Utility</button>
+              <div id="utilitiesBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SYSTEM SIZING -->
+    <section id="tab-sizing" class="tab-panel">
+      <div class="container">
+        <div class="results-column">
+          <div class="card">
+            <h2>2. System Sizing Results</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Transformer Output</label>
+                <div id="txMdbOutput" class="output-box"></div>
+              </div>
+              <div class="form-group">
+                <label>Flat DB Output</label>
+                <div id="flatDbOutput" class="output-box"></div>
+              </div>
+              <div class="form-group">
+                <label>SMDB Output</label>
+                <div id="smdbOutput" class="output-box"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Cable &amp; Starter Sizing</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Cable Output</label>
+                <div id="cableOutput" class="output-box"></div>
+              </div>
+              <div class="form-group">
+                <label>Starter Output</label>
+                <div id="starterOutput" class="output-box"></div>
+              </div>
+              <div class="form-group">
+                <label>Earthing &amp; LPS Output</label>
+                <div id="earthingLpsOutput" class="output-box"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SLD & DXF -->
+    <section id="tab-sld" class="tab-panel">
+      <div class="container">
+        <div class="results-column">
+          <div class="card">
+            <h2>3. SLD &amp; DXF Output</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>SLD Diagram</label>
+                <div id="sldWrapper" class="sld-wrapper"></div>
+              </div>
+              <div class="form-group">
+                <label>DBR Document</label>
+                <div id="sldDbrDocument" class="dbr-document"></div>
+              </div>
+            </div>
+            <div class="card-action">
+              <button id="downloadSvgBtn" class="btn-download">Download SLD SVG</button>
+              <button id="downloadDxfBtn" class="btn-download">Download DXF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DBR -->
+    <section id="tab-dbr" class="tab-panel">
+      <div class="container">
+        <div class="results-column">
+          <div class="card">
+            <h2>4. DBR (Design Brief Report)</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>DBR Document</label>
+                <div id="dbrDocument" class="dbr-document"></div>
+              </div>
+            </div>
+            <div class="card-action">
+              <button id="downloadWordBtn" class="btn-download">Generate DBR Word</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/docx.min.js"></script>
+  <script src="calculations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
