@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEP Design Platform (India)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .hub-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .hub-header {
+      background: linear-gradient(135deg, #0f4c81, #5b21b6);
+      color: white;
+      padding: 40px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .hub-header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    .hub-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+    .design-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .design-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 12px -2px rgba(0,0,0,0.15);
+    }
+    .design-card h2 {
+      margin-top: 0;
+      color: #0f4c81;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+    }
+    .design-card p {
+      color: #64748b;
+      margin: 12px 0 18px;
+      line-height: 1.5;
+    }
+    .design-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+    }
+    .design-card li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+    .design-card li::before {
+      content: '✓';
+      color: #166534;
+      font-weight: bold;
+    }
+    .btn-start {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #4f46e5;
+      color: white;
+      padding: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 20px;
+      transition: background 0.2s;
+    }
+    .btn-start:hover { background: #4338ca; }
+    .standards-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    @media (max-width: 768px) {
+      .hub-header h1 { font-size: 2rem; }
+      .design-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-container">
+    <div class="hub-header">
+      <h1>MEP Design Platform (India)</h1>
+      <div class="hub-badge">Electrical | Fire Safety | Plumbing</div>
+    </div>
+    <div class="design-grid">
+      <!-- Electrical Section -->
+      <div class="design-card">
+        <h2>⚡ Electrical Design</h2>
+        <p>Comprehensive electrical calculations for residential buildings per IS/NBC 2016 standards.</p>
+        <ul>
+          <li>Load calculations (NBC Part 0, IS 1172)</li>
+          <li>Cable sizing (IS 7588, IS 3843)</li>
+          <li>Protection device coordination</li>
+          <li>SVG/DXF/DOCX export capabilities</li>
+          <li>APFC, EV charging, Solar PV integration</li>
+        </ul>
+        <a href="electrical.html" class="btn-start">Start Electrical Design</a>
+        <div class="standards-badge">IS 1172 • IS 3843 • NBC 2016 Part 0</div>
+      </div>
+
+      <!-- Fire Safety Section -->
+      <div class="design-card">
+        <h2>🔥 Fire Safety Design</h2>
+        <p>Fire fighting systems design per NBC 2016 Part 4 requirements.</p>
+        <ul>
+          <li>NBC Table 7 Matrix calculations</li>
+          <li>Static water tanks & pump sizing</li>
+          <li>Fire riser design (SVG/DXF)</li>
+          <li>Compliance checklist generation</li>
+          <li>Basement & multi-storey coverage</li>
+        </ul>
+        <a href="fire.html" class="btn-start">Start Fire Safety Design</a>
+        <div class="standards-badge">NBC 2016 Part 4 • IS 3843</div>
+      </div>
+
+      <!-- Plumbing Section -->
+      <div class="design-card">
+        <h2>💧 Plumbing Design</h2>
+        <p>Residential plumbing system sizing per NBC 2016 Part 9 and IS standards.</p>
+        <ul>
+          <li>WSFU/DFU fixture unit calculations</li>
+          <li>Water tank sizing (IS 1172)</li>
+          <li>Drainage stack sizing (IS 1742)</li>
+          <li>Rainwater harvesting integration</li>
+          <li>STP sizing and reuse</li>
+        </ul>
+        <a href="plumbing.html" class="btn-start">Start Plumbing Design</a>
+        <div class="standards-badge">IS 1172 • IS 1742 • IS 2065 • NBC 2016 Part 9</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
